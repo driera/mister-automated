@@ -1,0 +1,16 @@
+# Environment
+.env
+
+# Docker
+docker-data/
+
+# n8n
+.n8n/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
