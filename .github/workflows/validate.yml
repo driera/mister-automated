@@ -1,0 +1,42 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-workflows:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate workflow JSONs
+        run: |
+          chmod +x scripts/validate-workflows.sh
+          ./scripts/validate-workflows.sh
+
+  validate-migrations:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: mister_test
+          POSTGRES_USER: mister
+          POSTGRES_PASSWORD: mister_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run migrations
+        run: |
+          for f in db/migrations/*.sql; do
+            echo "Applying $f..."
+            PGPASSWORD=mister_test psql -h localhost -U mister -d mister_test -f "$f"
+          done
