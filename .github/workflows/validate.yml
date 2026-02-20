@@ -22,9 +22,9 @@ jobs:
       postgres:
         image: postgres:16-alpine
         env:
-          POSTGRES_DB: mister_test
-          POSTGRES_USER: mister
-          POSTGRES_PASSWORD: mister_test
+          POSTGRES_DB: whisperer_test
+          POSTGRES_USER: whisperer
+          POSTGRES_PASSWORD: whisperer_test
         ports:
           - 5432:5432
         options: >-
@@ -38,5 +38,5 @@ jobs:
         run: |
           for f in db/migrations/*.sql; do
             echo "Applying $f..."
-            PGPASSWORD=mister_test psql -h localhost -U mister -d mister_test -f "$f"
+            PGPASSWORD=whisperer_test psql -h localhost -U whisperer -d whisperer_test -f "$f"
           done

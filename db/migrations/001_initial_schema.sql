@@ -1,5 +1,5 @@
 -- 001_initial_schema.sql
--- Initial schema for Mister Automated
+-- Initial schema for Mister Whisperer
 
 BEGIN;
 

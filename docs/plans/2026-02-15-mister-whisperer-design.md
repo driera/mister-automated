@@ -1,4 +1,4 @@
-# Mister Automated - System Design
+# Mister Whisperer - System Design
 
 ## Overview
 
@@ -137,7 +137,7 @@ Future commands: `/buy`, `/sell`, `/clausula`, `/market`, `/result`
 ## Repo Structure
 
 ```
-mister-automated/
+mister-whisperer/
 ├── docker-compose.yml           # Local dev stack (n8n + postgres)
 ├── Makefile                     # All commands: dev, deploy, export, migrate
 ├── config/

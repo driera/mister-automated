@@ -1,13 +1,13 @@
-# Mister Automated
+# Mister Whisperer
 
-AI-powered fantasy football advisor for [Mister](https://mister.mundodeportivo.com/) (Mundo Deportivo). Optimizes lineup decisions using real-world La Liga data, Mister scoring rules, and AI-assisted tiebreaking.
+Your secret edge for [Mister](https://mister.mundodeportivo.com/) fantasy football. Analyzes real-world La Liga data, applies Mister scoring rules, and whispers the optimal lineup — so you always know what your rivals don't.
 
 ## How It Works
 
 1. You manage your Mister team as usual
-2. Send commands via Telegram bot to update your squad data
-3. The system analyzes fixtures, player form, and scoring rules
-4. You get mathematically optimized lineup recommendations
+2. Send commands via Telegram — your private line to the Whisperer
+3. It crunches fixtures, form, and scoring rules behind the scenes
+4. You get direct lineup recommendations. No fluff, no maybes.
 
 ## Tech Stack
 
@@ -39,7 +39,7 @@ AI-powered fantasy football advisor for [Mister](https://mister.mundodeportivo.c
 ```bash
 # Clone the repo
 git clone <repo-url>
-cd mister-automated
+cd mister-whisperer
 
 # Create your environment file
 cp .env.example .env
@@ -73,7 +73,7 @@ make psql               # Open psql shell to local DB
 ## Project Structure
 
 ```
-mister-automated/
+mister-whisperer/
 ├── docker-compose.yml           # Local dev stack
 ├── Makefile                     # All commands
 ├── config/                      # Scoring rules and configuration
@@ -87,4 +87,4 @@ mister-automated/
 
 ## Architecture
 
-See `docs/plans/2026-02-15-mister-automated-design.md` for the full system design.
+See `docs/plans/2026-02-15-mister-whisperer-design.md` for the full system design.

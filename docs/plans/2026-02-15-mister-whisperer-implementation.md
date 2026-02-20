@@ -1,8 +1,8 @@
-# Mister Automated - Implementation Plan
+# Mister Whisperer - Implementation Plan
 
 > **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
 
-**Goal:** Set up the full local development environment and foundational infrastructure for the Mister Automated fantasy football advisor.
+**Goal:** Set up the full local development environment and foundational infrastructure for the Mister Whisperer fantasy football advisor.
 
 **Architecture:** n8n-centric. All orchestration runs as n8n workflows triggered by Telegram commands. Postgres stores all data. Workflows are exported as JSON and version-controlled. Docker Compose runs everything locally.
 
@@ -23,7 +23,7 @@
 **Step 1: Create README.md**
 
 ```markdown
-# Mister Automated
+# Mister Whisperer
 
 AI-powered fantasy football advisor for [Mister](https://mister.mundodeportivo.com/) (Mundo Deportivo). Optimizes lineup decisions using real-world La Liga data, Mister scoring rules, and AI-assisted tiebreaking.
 
@@ -64,7 +64,7 @@ AI-powered fantasy football advisor for [Mister](https://mister.mundodeportivo.c
 ```bash
 # Clone the repo
 git clone <repo-url>
-cd mister-automated
+cd mister-whisperer
 
 # Create your environment file
 cp .env.example .env
@@ -98,7 +98,7 @@ make psql               # Open psql shell to local DB
 ## Project Structure
 
 ```
-mister-automated/
+mister-whisperer/
 ├── docker-compose.yml           # Local dev stack
 ├── Makefile                     # All commands
 ├── config/                      # Scoring rules and configuration
@@ -112,7 +112,7 @@ mister-automated/
 
 ## Architecture
 
-See `docs/plans/2026-02-15-mister-automated-design.md` for the full system design.
+See `docs/plans/2026-02-15-mister-whisperer-design.md` for the full system design.
 ```
 
 **Step 2: Commit**
@@ -168,9 +168,9 @@ N8N_BASIC_AUTH_USER=admin
 N8N_BASIC_AUTH_PASSWORD=changeme
 
 # Postgres
-POSTGRES_DB=mister
-POSTGRES_USER=mister
-POSTGRES_PASSWORD=mister_local
+POSTGRES_DB=whisperer
+POSTGRES_USER=whisperer
+POSTGRES_PASSWORD=whisperer_local
 POSTGRES_PORT=5432
 
 # Telegram
@@ -363,7 +363,7 @@ for local dev.
 
 ```sql
 -- 001_initial_schema.sql
--- Initial schema for Mister Automated
+-- Initial schema for Mister Whisperer
 
 BEGIN;
 
@@ -545,8 +545,8 @@ git commit -m "Add seed data for local development"
 
 1. Open Telegram and search for @BotFather
 2. Send `/newbot`
-3. Choose a name (e.g., "Mister Automated")
-4. Choose a username (e.g., "mister_automated_bot")
+3. Choose a name (e.g., "Mister Whisperer")
+4. Choose a username (e.g., "mister_whisperer_bot")
 5. Copy the bot token
 
 ## Configure locally
@@ -797,9 +797,9 @@ jobs:
       postgres:
         image: postgres:16-alpine
         env:
-          POSTGRES_DB: mister_test
-          POSTGRES_USER: mister
-          POSTGRES_PASSWORD: mister_test
+          POSTGRES_DB: whisperer_test
+          POSTGRES_USER: whisperer
+          POSTGRES_PASSWORD: whisperer_test
         ports:
           - 5432:5432
         options: >-
@@ -813,10 +813,10 @@ jobs:
         run: |
           for f in db/migrations/*.sql; do
             echo "Applying $f..."
-            PGPASSWORD=mister_test psql -h localhost -U mister -d mister_test -f "$f"
+            PGPASSWORD=whisperer_test psql -h localhost -U whisperer -d whisperer_test -f "$f"
           done
         env:
-          PGPASSWORD: mister_test
+          PGPASSWORD: whisperer_test
 ```
 
 **Step 3: Make script executable and commit**

@@ -4,8 +4,8 @@
 
 1. Open Telegram and search for @BotFather
 2. Send `/newbot`
-3. Choose a name (e.g., "Mister Automated")
-4. Choose a username (e.g., "mister_automated_bot")
+3. Choose a name (e.g., "Mister Whisperer")
+4. Choose a username (e.g., "mister_whisperer_bot")
 5. Copy the bot token
 
 ## Configure locally
